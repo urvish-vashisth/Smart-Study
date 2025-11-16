@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} Upload Note {% endblock title %}
+
+{% block body %}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+  :root{ --bg:#FAF3E0; --card:#E6E2D3; --primary:#3A506B; }
+  body{ background:var(--bg); }
+  .wrap{ max-width:760px; margin:70px auto; padding:0 12px; }
+  .card{ background:var(--card); padding:20px; border-radius:12px; box-shadow:0 10px 26px rgba(0,0,0,0.06); }
+  .btn-submit{ background:var(--primary); color:#fff; padding:10px 14px; border-radius:10px; border:none; }
+</style>
+
+<div class="wrap" data-aos="fade-up">
+  <div class="card">
+    <h2 style="color:var(--primary);">Upload Note</h2>
+    <p style="color:#4A4A4A;">Select the library and upload your PDF file.</p>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn-submit mt-2">Upload Note</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Smart Study Search{% endblock title %}
+
+{% block body %}
+<div class="container my-5 text-light">
+  <h2 class="text-center mb-4">Find the Best Study Videos</h2>
+  <form method="get" action="{% url 'search_videos' %}" class="bg-dark p-4 rounded shadow">
+    <div class="mb-3">
+      <label class="form-label">University Name</label>
+      <input type="text" name="university" class="form-control" placeholder="e.g., AKTU" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Semester Number</label>
+      <input type="number" name="semester" class="form-control" min="1" max="8" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Subject Name</label>
+      <input type="text" name="subject" class="form-control" placeholder="e.g., Data Structures" required>
+    </div>
+    <button type="submit" class="btn btn-success w-100">Search Videos</button>
+  </form>
+</div>
+{% endblock body %}

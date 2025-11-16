@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} Create Library {% endblock title %}
+
+{% block body %}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+  :root{ --bg:#FAF3E0; --primary:#3A506B; }
+  body{ background:var(--bg); }
+  .wrap{ max-width:760px; margin:70px auto; padding:0 12px; }
+  .card{ background:#E6E2D3; padding:22px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.06); }
+  .btn-submit{ background:var(--primary); color:#fff; border-radius:10px; padding:10px 14px; border:none; }
+</style>
+
+<div class="wrap" data-aos="fade-up">
+  <div class="card">
+    <h2 style="color:var(--primary);">Create New Library</h2>
+    <p style="color:#4A4A4A;">Libraries help you organize notes into collections.</p>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button class="btn-submit mt-2">Create Library</button>
+    </form>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init();</script>
+{% endblock %}

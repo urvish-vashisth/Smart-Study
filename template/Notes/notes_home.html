@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} My Notes {% endblock title %}
+
+{% block body %}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+  :root{
+    --bg: #FAF3E0;
+    --card: #E6E2D3;
+    --primary: #3A506B;
+    --muted: #4A4A4A;
+    --navbar-color: #3A506B;
+  }
+  body { background: var(--bg); }
+
+  .hero { text-align:center; padding:80px 20px 30px; color:var(--primary); }
+  .hero h1 { font-size:3rem; margin-bottom:8px; }
+  .hero p { color:var(--muted); max-width:900px; margin:0 auto; }
+
+  .controls { max-width:1200px; margin:22px auto; display:flex; justify-content:space-between; align-items:center; padding:0 12px; gap:12px; }
+  .left-controls { display:flex; align-items:center; gap:12px; }
+
+  .libraries-toggle {
+    background: var(--card);
+    border:none;
+    padding:10px 14px;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+    color:var(--primary);
+  }
+
+  .create-btn {
+    background: #556B2F ;
+    color: #fff;
+    padding:10px 16px;
+    border-radius:12px;
+    border:none;
+    font-weight:600;
+  }
+
+  /* grid of default notes */
+  .notes-grid { max-width:1200px; margin:30px auto 80px; display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:20px; padding:0 12px; }
+  .note-card { background:var(--card); padding:18px; border-radius:14px; box-shadow:0 10px 22px rgba(0,0,0,0.06); transition:transform .25s; }
+  .note-card:hover { transform:translateY(-8px); }
+
+  .note-meta { color:var(--muted); font-size:0.95rem; margin-bottom:10px; }
+  .note-actions { display:flex; justify-content:flex-end; gap:8px; }
+
+  /* dropdown menu with library cards */
+  .dropdown-menu { width:320px; padding:12px; border-radius:12px; background:var(--card); box-shadow:0 10px 30px rgba(0,0,0,0.08); }
+  .lib-search { width:100%; padding:8px 10px; margin-bottom:10px; border-radius:8px; border:none; }
+  .lib-card { background:var(--bg); padding:10px; border-radius:10px; margin-bottom:8px; box-shadow:0 2px 8px rgba(0,0,0,0.06); cursor:pointer; }
+  .lib-card:hover { transform:translateY(-3px); box-shadow:0 6px 18px rgba(0,0,0,0.12); }
+
+  @media (max-width:700px){
+    .controls { flex-direction:column; align-items:stretch; }
+    .dropdown-menu { width:100%; }
+  }
+</style>
+
+<div class="hero" data-aos="fade-up">
+  <h1>My Notes</h1>
+  <p>Browse university notes or manage your personal libraries. Create notes quickly and access them with ease.</p>
+</div>
+
+<div class="controls">
+  <div class="left-controls">
+    <div class="dropdown">
+      <button class="libraries-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+        Your Libraries ▾
+      </button>
+      <div class="dropdown-menu">
+        <input type="text" class="lib-search" id="libSearch" placeholder="Search libraries..." onkeyup="filterLibs(this.value)">
+
+        <div id="libList">
+          {% for lib in libraries %}
+            <a href="{% url 'view_library' lib.id %}" style="text-decoration:none; color:inherit;">
+              <div class="lib-card" data-aos="fade-right">
+                <strong>{{ lib.name }}</strong>
+                <div style="color:var(--muted); font-size:0.92rem;">{{ lib.description|default:"No description" }}</div>
+              </div>
+            </a>
+          {% empty %}
+            <div class="lib-card text-muted">No libraries yet</div>
+          {% endfor %}
+        </div>
+
+        <hr>
+        <a href="{% url 'create_library' %}" style="text-decoration:none;">
+          <div class="lib-card" style="text-align:center; font-weight:600;">+ Create New Library</div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div>
+    <a href="{% url 'upload_note' %}" class="create-btn" data-aos="fade-left">＋ Create Notes</a>
+  </div>
+</div>
+
+<div class="notes-grid">
+  {% for note in default_notes %}
+    <div class="note-card" data-aos="zoom-in">
+      <div class="note-title" style="font-weight:700;">{{ note.title }}</div>
+      <div class="note-meta">{{ note.university }} • {{ note.semester }} • {{ note.subject }}</div>
+      <div class="note-actions">
+        <a class="btn btn-sm" href="{{ note.file.url }}" target="_blank" style="border:1px solid rgba(0,0,0,0.06); background:transparent; color:var(--primary);">Open</a>
+        <a class="btn btn-sm" href="{{ note.file.url }}" download style="border:1px solid rgba(0,0,0,0.06); background:transparent;">Download</a>
+      </div>
+    </div>
+  {% empty %}
+    <div style="grid-column:1/-1; text-align:center; color:#666;">No default notes available.</div>
+  {% endfor %}
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ once: true, duration: 700 });</script>
+
+<script>
+  function filterLibs(q) {
+    q = q.toLowerCase();
+    document.querySelectorAll('#libList .lib-card').forEach(card => {
+      card.parentNode.style.display = card.innerText.toLowerCase().includes(q) ? '' : 'none';
+    });
+  }
+</script>
+
+{% endblock %}

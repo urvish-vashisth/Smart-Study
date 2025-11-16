@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Search Results{% endblock title %}
+
+{% block body %}
+<div class="container my-5 text-light">
+  <h2 class="text-center mb-4">Top YouTube Videos for "{{ query }}"</h2>
+
+  {% if videos %}
+    <div class="row">
+      {% for video in videos %}
+      <div class="col-md-4 mb-4">
+        <div class="card bg-dark shadow h-100">
+          <img src="{{ video.thumbnail }}" class="card-img-top" alt="Thumbnail">
+          <div class="card-body">
+            <h5 class="card-title">{{ video.title }}</h5>
+            <p class="card-text"><strong>Channel:</strong> {{ video.channel }}</p>
+            <a href="https://www.youtube.com/watch?v={{ video.videoId }}" 
+               target="_blank" class="btn btn-danger w-100">
+              Watch on YouTube
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="text-center">No videos found. Try a different search!</p>
+  {% endif %}
+</div>
+{% endblock body %}

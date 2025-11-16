@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} home {% endblock title %}
+
+{% block body %}
+<style>
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: stretch;
+  width: 90%;
+  max-width: 1200px;
+  height: 90vh;
+  margin: 0 auto;
+  padding: 60px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.left-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 2;
+}
+
+.left-top {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+}
+
+.card-small, .left-bottom, .right-section {
+  flex: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+  color: black;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-small:hover, .left-bottom:hover, .right-section:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.2);
+}
+
+/* Animations */
+.card-1 { animation: fromTopLeft 0.8s ease-out forwards; }
+.card-2 { animation: fromTopRight 0.8s ease-out forwards; }
+.left-bottom { animation: fromBottomLeft 0.8s ease-out forwards; }
+.right-section { animation: fromBottomRight 0.8s ease-out forwards; }
+
+@keyframes fromTopLeft {
+  0% { transform: translate(-300px, -200px) rotate(-10deg); opacity: 0; }
+  100% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes fromTopRight {
+  0% { transform: translate(300px, -200px) rotate(10deg); opacity: 0; }
+  100% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes fromBottomLeft {
+  0% { transform: translate(-300px, 200px) rotate(10deg); opacity: 0; }
+  100% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+}
+
+@keyframes fromBottomRight {
+  0% { transform: translate(300px, 200px) rotate(-10deg); opacity: 0; }
+  100% { transform: translate(0,0) rotate(0deg); opacity: 1; }
+}
+
+/* Card split: image + text */
+.card-image {
+  flex: 1;
+  background-size: cover;
+  background-position: center;
+}
+
+.card-text {
+  flex: 1;
+  padding: 0px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-weight: 500;
+  color: #333;
+}
+</style>
+
+<div class="hero">
+
+<!-- Left Section -->
+<div class="left-section">
+  <div class="left-top">
+    <!-- Card 1 -->
+    <div class="card-small card-1" style="flex-direction: column-reverse;background-color: #FFF8E7;">
+      <div class="card-image" style="background-image: url('{% static "image.png" %}');"></div>
+      <div class="card-text">
+        <h2>Find Everything in One Place</h2>
+      <p>No more searching multiple platforms—SmartStudy organizes lessons, tutorials, and notes for you</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card-small card-2" style="flex-direction: column-reverse;background-color: #FFF8E7;">
+      <div class="card-image" style="background-image: url('{% static "image3.png" %}');"></div>
+      <div class="card-text">
+        <h2>Learn From the Best</h2>
+      <p>We handpick top-quality content from trusted educators so you can focus on learning, not searching.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom card -->
+  <div class="left-bottom" style="background-image: url('{% static "image2.png" %}'); background-size: cover; background-position: center;">
+    <div class="card-content">
+      <h2></h2> 
+      <p></p>
+    </div>
+  </div>
+</div>
+
+  <!-- Right Section -->
+  <div class="right-section" style="background-image: url('{% static "Home-Intro-1.png" %}'); background-size: cover; background-position: center;">
+    <div class="card-content">
+      <h2>Smart Study & Skill Hub</h2>
+      <p>A centralized platform for academic learning and skill development, 
+        designed to streamline resources and boost productivity for students and educators</p>
+    </div>
+  </div>
+
+</div>
+{% endblock body %}

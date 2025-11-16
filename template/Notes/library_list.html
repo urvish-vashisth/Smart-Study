@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %} Libraries {% endblock title %}
+
+{% block body %}
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+  :root{ --bg:#FAF3E0; --card:#E6E2D3; --primary:#3A506B; --muted:#4A4A4A; }
+  body{ background:var(--bg); }
+  .wrap{ max-width:1200px; margin:60px auto; padding:0 12px; }
+  .header{ text-align:center; color:var(--primary); margin-bottom:18px; }
+  .grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap:18px; }
+  .lib-card { background:var(--card); padding:18px; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.06); transition:transform .2s; }
+  .lib-card:hover { transform:translateY(-8px); }
+  .lib-meta{ color:var(--muted); font-size:0.95rem; margin-top:6px; }
+  .lib-actions{ margin-top:10px; display:flex; justify-content:space-between; gap:8px; }
+</style>
+
+<div class="wrap">
+  <div class="header" data-aos="fade-up">
+    <h1>Your Libraries</h1>
+    <p style="color:var(--muted); max-width:800px; margin:0 auto;">Manage, browse and open your library collections.</p>
+  </div>
+
+  <div style="text-align:center; margin-bottom:14px;">
+    <a href="{% url 'create_library' %}" class="btn" style="background:var(--primary); color:#fff; border-radius:10px; padding:10px 14px;">+ Create Library</a>
+  </div>
+
+  <div class="grid">
+    {% for lib in libraries %}
+      <div class="lib-card" data-aos="zoom-in">
+        <h4>{{ lib.name }}</h4>
+        <div class="lib-meta">{{ lib.description|default:"No description" }}</div>
+        <div class="lib-actions">
+          <a href="{% url 'view_library' lib.id %}" class="btn" style="border:1px solid rgba(0,0,0,0.06);">Open</a>
+          <div style="color:#666; align-self:center;">{{ lib.created_at|date:"M d, Y" }}</div>
+        </div>
+      </div>
+    {% empty %}
+      <p class="text-muted">No libraries found. Create one to get started.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ once:true, duration:700 });</script>
+{% endblock %}

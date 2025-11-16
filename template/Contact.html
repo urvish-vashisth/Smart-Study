@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %} Contact {% endblock title %}
+
+{% block body %}
+<style>
+.contact-container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 50px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  justify-content: space-between;
+}
+
+.contact-form, .contact-info {
+  flex: 1 1 400px;
+  background-color: #FFF8E7; /* light cream */
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+.contact-form h2, .contact-info h2 {
+  color: #556B2F; /* olive green headers */
+  margin-bottom: 20px;
+}
+
+.contact-form input, 
+.contact-form textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.contact-form button {
+  background-color: #556B2F; /* olive green */
+  color: #FFF8E7;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 10px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.contact-form button:hover {
+  background-color: #3E5B2F; /* darker olive on hover */
+}
+
+.contact-info p {
+  margin: 10px 0;
+  color: #4B3621; /* dark brown text */
+  font-size: 1rem;
+}
+
+.contact-info a {
+  color: #556B2F;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+/* Map placeholder */
+.map-placeholder {
+  width: 100%;
+  height: 250px;
+  background-color: #D9D7D4;
+  border-radius: 10px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #556B2F;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+</style>
+
+<div class="contact-container" data-aos="fade-up">
+  <!-- Contact Form -->
+  <div class="contact-form">
+    <h2>Get in Touch</h2>
+    <form method="POST">
+      {% csrf_token %}
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <input type="text" name="subject" placeholder="Subject" required>
+      <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </div>
+
+  <!-- Contact Info -->
+  <div class="contact-info">
+    <h2>Contact Information</h2>
+    <p><strong>Address:</strong> 123 SmartStudy Lane, Knowledge City, India</p>
+    <p><strong>Email:</strong> <a href="urvishx2@gmail.com">urvishx2@gmail.com</a></p>
+    <p><strong>Phone:</strong> <a href="tel:+8595995278">+91 8595995278/a></p>
+    
+    <div class="map-placeholder">
+      Map Placeholder
+    </div>
+  </div>
+</div>
+{% endblock body %}
